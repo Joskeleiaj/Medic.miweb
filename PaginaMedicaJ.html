@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Pacientes - Salud Segura</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i> Salud Segura Portal
+        </div>
+        <nav>
+            <button id="nav-patient-login-btn"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión (Paciente)</button>
+            <button id="nav-admin-login-btn"><i class="fas fa-user-shield"></i> Acceso Admin</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="patient-login-screen" class="login-screen">
+            <h2><i class="fas fa-user-md"></i> Acceso para Pacientes</h2>
+            <input type="text" id="patient-username" placeholder="Usuario (ej: Paciente 1)" required>
+            <input type="password" id="patient-password" placeholder="Contraseña" required>
+            <button class="login-btn" id="patient-login-btn-form">Entrar como Paciente</button>
+            <p style="color: #FFD700; margin-top: 10px;">Ejemplo: Usuario "Paciente 1", Contraseña "Paciente 1"</p>
+        </div>
+
+        <div id="admin-login-screen" class="login-screen">
+            <h2><i class="fas fa-user-shield"></i> Acceso al Panel de Administración</h2>
+            <input type="text" id="admin-username" placeholder="Usuario Admin" required>
+            <input type="password" id="admin-password" placeholder="Contraseña Admin" required>
+            <button class="login-btn" id="admin-login-btn-form">Entrar como Admin</button>
+            <p style="color: #FFD700; margin-top: 10px;">Credenciales: Usuario "Admin1", Contraseña "Admin1"</p>
+            <button class="login-btn" id="back-to-patient-login">Volver a Login Paciente</button>
+        </div>
+
+        <div id="patient-dashboard">
+            <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+            <div class="patient-info">
+                <h3><i class="fas fa-user"></i> Información del Paciente</h3>
+                <p><strong>Nombre:</strong> <span id="patient-name"></span></p>
+                <p><strong>Edad:</strong> <span id="patient-age"></span></p>
+                <p><strong>Enfermedad/Condiciones:</strong> <span id="patient-condition"></span></p>
+            </div>
+
+            <div class="patient-info">
+                <h3><i class="fas fa-pills"></i> Horario de Medicamentos y Recetas</h3>
+                <div id="medications-list"></div>
+            </div>
+        </div>
+
+        <div id="admin-dashboard">
+            <button class="logout-btn" id="logout-admin-btn"><i class="fas fa-sign-out-alt"></i> Salir</button>
+            <h2 style="color: #FFD700; text-align: center;"><i class="fas fa-cog"></i> Panel de Administración</h2>
+            
+            <div class="admin-section">
+                <h3><i class="fas fa-users"></i> Lista de Pacientes Registrados</h3>
+                <div id="patient-list" class="patient-list"></div>
+            </div>
+
+            <div id="selected-patient-details">
+                <h3><i class="fas fa-edit"></i> Detalles y Edición de Paciente Seleccionado</h3>
+                <input type="hidden" id="editing-username">
+                <input type="text" id="edit-name" placeholder="Nombre del paciente">
+                <input type="number" id="edit-age" placeholder="Edad">
+                <textarea id="edit-condition" placeholder="Enfermedad/Condiciones"></textarea>
+                
+                <h4>Medicamentos (edita o agrega)</h4>
+                <div id="edit-medications-list"></div>
+                
+                <input type="text" id="new-med-name" placeholder="Nuevo Nombre del medicamento">
+                <input type="text" id="new-med-dosage" placeholder="Dosis (ej: 10mg)">
+                <input type="text" id="new-med-schedule" placeholder="Horario (ej: Mañana y noche)">
+                <textarea id="new-med-notes" placeholder="Notas adicionales"></textarea>
+                <button class="add-patient-btn" id="add-new-med">Agregar Nuevo Medicamento</button>
+                
+                <button class="save-btn" id="save-edits">Guardar Cambios</button>
+                <button class="add-patient-btn" id="clear-selection">Limpiar Selección</button>
+            </div>
+
+            <div class="admin-section">
+                <h3><i class="fas fa-plus"></i> Agregar Nuevo Paciente</h3>
+                <input type="text" id="new-username" placeholder="Nuevo Usuario (ej: Paciente 4)">
+                <input type="password" id="new-password" placeholder="Nueva Contraseña (ej: Paciente 4)">
+                <input type="text" id="new-name" placeholder="Nombre del nuevo paciente">
+                <input type="number" id="new-age" placeholder="Edad">
+                <textarea id="new-condition" placeholder="Enfermedad/Condiciones"></textarea>
+                <button class="save-btn" id="add-new-patient">Agregar Paciente</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
